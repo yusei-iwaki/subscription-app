@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8
+    container_name: dev_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: subscription_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+
+  nextjs:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: dev_nextjs
+    working_dir: /workspace
+    volumes:
+      - ..:/workspace:cached
+      - /workspace/node_modules
+    ports:
+      - "3000:3000"
+      - "5555:5555"  # Prisma Studio用
+    depends_on:
+      - db
+
+volumes:
+  db-data:

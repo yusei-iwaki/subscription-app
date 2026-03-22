@@ -1,0 +1,15 @@
+{
+  "name": "Subscription App Dev Container",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "nextjs",
+  "workspaceFolder": "/workspace",
+  "extensions": [
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint"
+  ],
+  "settings": {
+    "terminal.integrated.shell.linux": "/bin/bash"
+  },
+  "forwardPorts": [3000, 3306, 5555],
+  "remoteUser": "node"
+}
