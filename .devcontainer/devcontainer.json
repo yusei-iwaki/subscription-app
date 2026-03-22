@@ -10,6 +10,5 @@
   "settings": {
     "terminal.integrated.shell.linux": "/bin/bash"
   },
-  "forwardPorts": [3000, 3306, 5555],
-  "remoteUser": "node"
+  "forwardPorts": [3000, 3306, 5555]
 }
